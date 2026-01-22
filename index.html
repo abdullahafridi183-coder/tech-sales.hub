@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech & Sales Hub</title>
+    <style>
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #2C3E50;
+    background-color: #ECF0F1;
+}
+
+/* Header and Navigation */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #2C3E50, #34495E);
+    color: #ECF0F1;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu li {
+    margin-left: 2rem;
+}
+
+.nav-menu a {
+    color: #ECF0F1;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #F39C12;
+}
+
+.cart {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #ECF0F1;
+    margin: 3px 0;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://source.unsplash.com/1600x900/?technology,products') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ECF0F1;
+    padding-top: 80px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    background: #E74C3C;
+    color: #ECF0F1;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 0 0.5rem;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #F39C12;
+}
+
+/* Services, Products, and Testimonials Sections */
+.services, .products, .testimonials {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #ECF0F1;
+}
+
+.services h2, .products h2, .testimonials h2 {
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color: #2C3E50;
+}
+
+.service-cards, .product-cards, .testimonial-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #FFF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 1rem;
+    font-size: 1.5rem;
+    color: #2C3E50;
+}
+
+.card p {
+    margin: 0 1rem;
+    color: #7F8C8D;
+}
+
+.price {
+    font-weight: bold;
+    color: #E74C3C !important;
+    font-size: 1.2rem;
+}
+
+/* About Section */
+.about {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #FFF;
+    color: #2C3E50;
+}
+
+/* Contact Section */
+.contact {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #ECF0F1;
+}
+
+#contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#contact-form input,
+#contact-form textarea {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid #BDC3C7;
+    border-radius: 5px;
+}
+
+/* Footer */
+footer {
+    background: #2C3E50;
+    color: #ECF0F1;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #2C3E50;
+        padding: 1rem 0;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .service-cards, .product-cards, .testimonial-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Tech & Sales Hub</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Selling Products</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart">
+                <span id="cart-count">0</span> <i>🛒</i>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Tech & Sales Hub</h1>
+            <p>Expert online services and a wide range of products to elevate your digital and everyday needs.</p>
+            <a href="#services" class="btn">Explore Services</a>
+            <a href="#products" class="btn">Shop Products</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Our Online Services</h2>
+        <div class="service-cards">
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?web,development" alt="Web Development">
+                <h3>Web Development</h3>
+                <p>Custom websites and apps built from scratch.</p>
+                <p class="price">$500 - $5000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?graphic,design" alt="Graphic Design">
+                <h3>Graphic Design</h3>
+                <p>Logos, branding, and visual content creation.</p>
+                <p class="price">$200 - $1500</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?video,editing" alt="Video Editing">
+                <h3>Video Editing</h3>
+                <p>Professional editing for ads, tutorials, and films.</p>
+                <p class="price">$300 - $2000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?digital,marketing" alt="Digital Marketing">
+                <h3>Digital Marketing</h3>
+                <p>SEO, social media, and campaign strategies.</p>
+                <p class="price">$400 - $3000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?seo,optimization" alt="SEO Optimization">
+                <h3>SEO Optimization</h3>
+                <p>Boost your site's search engine rankings.</p>
+                <p class="price">$250 - $1800</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?app,development" alt="App Development">
+                <h3>App Development</h3>
+                <p>Mobile and web apps for all platforms.</p>
+                <p class="price">$1000 - $10000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?ui,ux,design" alt="UI/UX Design">
+                <h3>UI/UX Design</h3>
+                <p>User-friendly interfaces and experiences.</p>
+                <p class="price">$300 - $2500</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?content,writing" alt="Content Writing">
+                <h3>Content Writing</h3>
+                <p>Engaging articles, blogs, and copywriting.</p>
+                <p class="price">$100 - $1000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?social,media" alt="Social Media Management">
+                <h3>Social Media Management</h3>
+                <p>Manage and grow your online presence.</p>
+                <p class="price">$200 - $1500</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?cybersecurity" alt="Cybersecurity">
+                <h3>Cybersecurity</h3>
+                <p>Protect your digital assets and data.</p>
+                <p class="price">$500 - $4000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?ecommerce" alt="E-commerce Development">
+                <h3>E-commerce Development</h3>
+                <p>Online stores with payment integration.</p>
+                <p class="price">$800 - $6000</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?data,analysis" alt="Data Analysis">
+                <h3>Data Analysis</h3>
+                <p>Insights from data visualization and reporting.</p>
+                <p class="price">$300 - $2500</p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Sell Products</h2>
+        <div class="product-cards">
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?electronics" alt="Electronics">
+                <h3>Electronics</h3>
+                <p>Gadgets, phones, and tech accessories.</p>
+                <p class="price">$50 - $2000</p>
+                <button class="btn add-to-cart" data-product="Electronics">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?clothing" alt="Clothing">
+                <h3>Clothing</h3>
+                <p>Fashion apparel for all styles and sizes.</p>
+                <p class="price">$20 - $500</p>
+                <button class="btn add-to-cart" data-product="Clothing">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?books" alt="Books">
+                <h3>Books</h3>
+                <p>Educational and leisure reading materials.</p>
+                <p class="price">$10 - $100</p>
+                <button class="btn add-to-cart" data-product="Books">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?home,garden" alt="Home & Garden">
+                <h3>Home & Garden</h3>
+                <p>Decor, tools, and outdoor essentials.</p>
+                <p class="price">$30 - $800</p>
+                <button class="btn add-to-cart" data-product="Home & Garden">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?sports" alt="Sports">
+                <h3>Sports</h3>
+                <p>Equipment for fitness and outdoor activities.</p>
+                <p class="price">$40 - $600</p>
+                <button class="btn add-to-cart" data-product="Sports">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?beauty" alt="Beauty">
+                <h3>Beauty</h3>
+                <p>Cosmetics, skincare, and personal care.</p>
+                <p class="price">$15 - $300</p>
+                <button class="btn add-to-cart" data-product="Beauty">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?toys" alt="Toys">
+                <h3>Toys</h3>
+                <p>Fun and educational toys for all ages.</p>
+                <p class="price">$10 - $200</p>
+                <button class="btn add-to-cart" data-product="Toys">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?automotive" alt="Automotive">
+                <h3>Automotive</h3>
+                <p>Car parts, accessories, and tools.</p>
+                <p class="price">$50 - $1000</p>
+                <button class="btn add-to-cart" data-product="Automotive">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?health" alt="Health">
+                <h3>Health</h3>
+                <p>Supplements, fitness gear, and wellness products.</p>
+                <p class="price">$20 - $400</p>
+                <button class="btn add-to-cart" data-product="Health">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?food,beverages" alt="Food & Beverages">
+                <h3>Food & Beverages</h3>
+                <p>Gourmet foods, drinks, and snacks.</p>
+                <p class="price">$5 - $150</p>
+                <button class="btn add-to-cart" data-product="Food & Beverages">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?jewelry" alt="Jewelry">
+                <h3>Jewelry</h3>
+                <p>Elegant accessories and fine pieces.</p>
+                <p class="price">$50 - $5000</p>
+                <button class="btn add-to-cart" data-product="Jewelry">Add to Cart</button>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/300x200/?pet,supplies" alt="Pet Supplies">
+                <h3>Pet Supplies</h3>
+                <p>Food, toys, and care for your pets.</p>
+                <p class="price">$10 - $300</p>
+                <button class="btn add-to-cart" data-product="Pet Supplies">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-cards">
+            <div class="card">
+                <p>"Amazing web development service! Highly recommend."</p>
+                <h4>- John Doe</h4>
+            </div>
+            <div class="card">
+                <p>"Great products and fast delivery. Love the electronics!"</p>
+                <h4>- Jane Smith</h4>
+            </div>
+            <div class="card">
+                <p>"Their graphic design transformed my brand."</p>
+                <h4>- Alex Johnson</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>At Tech & Sales Hub, we blend cutting-edge tech services with a curated selection of products to meet your needs. Our team of experts is dedicated to quality, innovation, and customer satisfaction.</p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Describe your inquiry or order" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tech & Sales Hub. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+// Mobile menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+});
+
+// Simple shopping cart functionality
+let cart = [];
+const cartCount = document.getElementById('cart-count');
+
+document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', function() {
+        const product = this.getAttribute('data-product');
+        cart.push(product);
+        cartCount.textContent = cart.length;
+        alert(`${product} added to cart!`);
+    });
+});
+
+// Fade-in animation on load
+window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+        document.body.style.transition = 'opacity 1s';
+        document.body.style.opacity = '1';
+    }, 100);
+});
+
+// Form submission (simulate email send)
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you! Your message has been sent. We\'ll get back to you soon.');
+    this.reset();
+});
+
+    </script>
+</body>
+</html>
